@@ -32,34 +32,27 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-6 bg-slate-900/20">
+    <section id="experience" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <SectionTitle>Expérience</SectionTitle>
+        <SectionTitle number="03">Expérience</SectionTitle>
 
-        <div className="mt-12 space-y-6">
+        <div className="flex flex-col gap-8">
           {experiences.map((exp, i) => (
-            <div
-              key={i}
-              className="bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div key={i} className="border border-white/10 p-8 hover:border-accent/40 transition-colors">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-100">{exp.title}</h3>
-                  <div className="flex flex-wrap items-center gap-2 mt-1">
-                    <span className="text-indigo-400 font-medium text-sm">{exp.company}</span>
-                    <span className="text-slate-700">·</span>
-                    <span className="text-slate-500 text-sm">{exp.location}</span>
+                  <h3 className="font-serif text-xl font-semibold text-paper">{exp.title}</h3>
+                  <div className="font-mono text-xs text-accent mt-2">
+                    {exp.company} — {exp.location}
                   </div>
                 </div>
-                <span className="inline-flex items-center bg-slate-800 text-slate-400 text-xs font-mono px-3 py-1.5 rounded-full border border-slate-700 shrink-0 self-start">
-                  {exp.period}
-                </span>
+                <span className="font-mono text-xs text-dim shrink-0">{exp.period}</span>
               </div>
 
-              <ul className="space-y-2.5">
+              <ul className="flex flex-col gap-2.5">
                 {exp.tasks.map((task, j) => (
-                  <li key={j} className="flex items-start gap-3 text-sm text-slate-400">
-                    <span className="text-indigo-500 mt-0.5 shrink-0">▸</span>
+                  <li key={j} className="flex items-start gap-3 font-serif text-[15px] text-muted">
+                    <span className="text-accent shrink-0">—</span>
                     {task}
                   </li>
                 ))}

@@ -23,46 +23,27 @@ const education = [
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 px-6 bg-slate-900/20">
+    <section id="education" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <SectionTitle>Formation</SectionTitle>
+        <SectionTitle number="05">Formation</SectionTitle>
 
-        <div className="mt-12 space-y-6">
+        <div className="flex flex-col gap-8">
           {education.map((edu, i) => (
-            <div
-              key={i}
-              className="relative bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-slate-700 transition-all duration-300"
-            >
-              {edu.current && (
-                <div className="absolute top-6 right-6">
-                  <span className="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 text-xs text-emerald-400">
-                    <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                    En cours
-                  </span>
+            <div key={i} className="border border-white/10 p-8 hover:border-accent/40 transition-colors">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="font-serif text-xl font-semibold text-paper">{edu.degree}</h3>
+                  <div className="font-mono text-xs text-accent mt-2">{edu.school}</div>
                 </div>
-              )}
-
-              <div className="flex flex-col gap-1.5 mb-4 pr-28">
-                <h3 className="text-lg font-semibold text-slate-100">{edu.degree}</h3>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-indigo-400 font-medium text-sm">{edu.school}</span>
-                  <span className="text-slate-700">·</span>
-                  <span className="text-sm text-slate-500 font-mono">{edu.period}</span>
+                <div className="flex items-center gap-3 shrink-0 font-mono text-xs text-dim">
+                  <span>{edu.period}</span>
+                  {edu.current && <span className="text-accent">— en cours</span>}
                 </div>
               </div>
 
-              <p className="text-sm text-slate-400 leading-relaxed mb-4">{edu.description}</p>
+              <p className="font-serif text-[15px] text-muted leading-relaxed mb-5">{edu.description}</p>
 
-              <div className="flex flex-wrap gap-2">
-                {edu.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-xs px-2.5 py-1 bg-slate-800 text-slate-400 rounded-full border border-slate-700"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              <p className="font-mono text-xs text-dim tracking-wide">{edu.tags.join(' · ')}</p>
             </div>
           ))}
         </div>

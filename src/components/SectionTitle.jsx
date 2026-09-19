@@ -1,8 +1,10 @@
-export default function SectionTitle({ children }) {
+export default function SectionTitle({ number, children }) {
   return (
-    <div className="flex items-center gap-4">
-      <h2 className="text-3xl font-bold text-slate-100 shrink-0">{children}</h2>
-      <div className="flex-1 h-px bg-gradient-to-r from-slate-700 to-transparent" />
+    <div className="mb-14">
+      <div className="font-mono text-xs uppercase tracking-[0.2em] text-accent mb-4">
+        {number}
+      </div>
+      <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-paper">{children}</h2>
     </div>
   )
 }

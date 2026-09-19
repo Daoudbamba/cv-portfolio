@@ -7,7 +7,7 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Fraunces', Georgia, serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -17,20 +17,12 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #121113;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #3A362F;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
-}
-
-/* Subtle grid pattern for hero */
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 60px 60px;
+  background: #524C42;
 }

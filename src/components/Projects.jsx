@@ -1,5 +1,4 @@
-// 📁 Copies tes captures dans cv-react/public/projects/ avec ces noms :
-//   shipbattle.png | pfe-immobilier.png | ecommerce.png | job-board.png | epitalk.png
+import SectionTitle from './SectionTitle'
 
 const GitHubIcon = () => (
   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -7,27 +6,17 @@ const GitHubIcon = () => (
   </svg>
 )
 
-const ExternalIcon = () => (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-  </svg>
-)
-
-// 📁 Place tes captures dans cv-react/public/projects/ avec ces noms exacts :
-//   → public/projects/shipbattle.png     (image 1 ShipBattle)
-//   → public/projects/pfe-immobilier.png (image 2 PFE)
-//   → public/projects/ecommerce.png      (image 3 E-Commerce)
-
+// Place tes captures dans public/projects/ avec ces noms exacts :
+//   shipbattle.png | pfe-immobilier.png | ecommerce.png | job-board.png | epitalk.png
 const projects = [
   {
     name: 'Billetterie',
     description: "Plateforme de billetterie digitale pour le Palais de la Culture — API REST Spring Boot et front Next.js avec gestion des événements, réservations et paiements.",
     tech: ['Spring Boot', 'Next.js', 'PostgreSQL', 'Docker'],
-    image: 'https://placehold.co/600x340/0f172a/6366f1?text=Billetterie&font=inter',
+    image: null,
     github: 'https://github.com/Daoudbamba/palais-billetterie',
     live: null,
     status: 'en-cours',
-    accent: 'indigo',
   },
   {
     name: 'Ship Battle',
@@ -36,8 +25,7 @@ const projects = [
     image: '/projects/shipbattle.png',
     github: 'https://github.com/Daoudbamba/ShipBattle',
     live: null,
-    status: 'terminé',
-    accent: 'cyan',
+    status: 'termine',
   },
   {
     name: 'E-Commerce Laravel',
@@ -46,8 +34,7 @@ const projects = [
     image: '/projects/ecommerce.png',
     github: 'https://github.com/Daoudbamba/site-ecommerce-laravel',
     live: null,
-    status: 'terminé',
-    accent: 'emerald',
+    status: 'termine',
   },
   {
     name: 'PFE Immobilier',
@@ -56,8 +43,7 @@ const projects = [
     image: '/projects/pfe-immobilier.png',
     github: 'https://github.com/Daoudbamba/Projet_de_fin_de_cycle',
     live: null,
-    status: 'terminé',
-    accent: 'amber',
+    status: 'termine',
   },
   {
     name: 'Job Board',
@@ -67,7 +53,6 @@ const projects = [
     github: 'https://github.com/Daoudbamba/T-WEB-501-PAR_4',
     live: null,
     status: 'en-cours',
-    accent: 'violet',
   },
   {
     name: 'EpiTalk',
@@ -77,188 +62,80 @@ const projects = [
     github: 'https://github.com/Daoudbamba/epitalk',
     live: null,
     status: 'en-cours',
-    accent: 'blue',
   },
 ]
-
-const accentMap = {
-  indigo: {
-    chip: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20',
-    border: 'hover:border-indigo-500/30',
-    glow: 'hover:shadow-indigo-500/10',
-  },
-  cyan: {
-    chip: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20',
-    border: 'hover:border-cyan-500/30',
-    glow: 'hover:shadow-cyan-500/10',
-  },
-  emerald: {
-    chip: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
-    border: 'hover:border-emerald-500/30',
-    glow: 'hover:shadow-emerald-500/10',
-  },
-  amber: {
-    chip: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
-    border: 'hover:border-amber-500/30',
-    glow: 'hover:shadow-amber-500/10',
-  },
-  violet: {
-    chip: 'bg-violet-500/10 text-violet-300 border-violet-500/20',
-    border: 'hover:border-violet-500/30',
-    glow: 'hover:shadow-violet-500/10',
-  },
-  blue: {
-    chip: 'bg-blue-500/10 text-blue-300 border-blue-500/20',
-    border: 'hover:border-blue-500/30',
-    glow: 'hover:shadow-blue-500/10',
-  },
-}
-
-function StatusBadge({ status }) {
-  if (status === 'en-cours') {
-    return (
-      <span className="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-500/30 rounded-full px-2.5 py-1 text-xs font-medium text-emerald-400 backdrop-blur-sm">
-        <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-        En cours
-      </span>
-    )
-  }
-  return (
-    <span className="inline-flex items-center gap-1.5 bg-slate-800/80 border border-slate-600/50 rounded-full px-2.5 py-1 text-xs font-medium text-slate-400 backdrop-blur-sm">
-      <span className="w-1.5 h-1.5 bg-slate-400 rounded-full" />
-      Terminé
-    </span>
-  )
-}
 
 export default function Projects() {
   return (
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-12">
-          <h2 className="text-3xl font-bold text-slate-100 shrink-0">Projets</h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-slate-700 to-transparent" />
+        <div className="flex items-baseline justify-between mb-14 flex-wrap gap-4">
+          <SectionTitle number="04">Projets</SectionTitle>
           <a
             href="https://github.com/Daoudbamba"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 text-sm text-slate-400 hover:text-slate-100 transition-colors shrink-0"
+            className="font-mono text-xs text-muted hover:text-accent transition-colors border-b border-white/20 hover:border-accent pb-0.5"
           >
-            <GitHubIcon />
-            <span>Voir sur GitHub →</span>
+            Voir sur GitHub ↗
           </a>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project) => {
-            const a = accentMap[project.accent]
-            return (
-              <article
-                key={project.name}
-                className={`group flex flex-col bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:shadow-2xl ${a.glow} ${a.border} hover:-translate-y-1 transition-all duration-300`}
-              >
-                {/* Screenshot */}
-                <div className="relative h-44 bg-slate-800 overflow-hidden shrink-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+          {projects.map((project) => (
+            <article key={project.name} className="flex flex-col bg-ink p-8">
+              {project.image && (
+                <div className="h-40 mb-6 -mt-1 overflow-hidden bg-white/[0.03]">
                   <img
                     src={project.image}
                     alt={`Aperçu ${project.name}`}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top"
                     loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none'
-                      e.currentTarget.nextElementSibling.style.display = 'flex'
-                    }}
+                    onError={(e) => { e.currentTarget.style.display = 'none' }}
                   />
-                  {/* Fallback affiché si l'image est manquante */}
-                  <div
-                    className="hidden absolute inset-0 items-center justify-center flex-col gap-2"
-                    style={{ display: 'none' }}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-serif text-lg font-semibold text-paper">{project.name}</h3>
+                <span className={`font-mono text-[11px] uppercase tracking-widest ${project.status === 'en-cours' ? 'text-accent' : 'text-dim'}`}>
+                  {project.status === 'en-cours' ? 'En cours' : 'Terminé'}
+                </span>
+              </div>
+
+              <p className="font-serif text-[15px] text-muted leading-relaxed mb-5 flex-1">
+                {project.description}
+              </p>
+
+              <p className="font-mono text-xs text-dim tracking-wide mb-6">
+                {project.tech.join(' · ')}
+              </p>
+
+              <div className="flex items-center gap-6 pt-5 border-t border-white/10">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 font-mono text-xs text-muted hover:text-accent transition-colors"
                   >
-                    <span className="text-4xl opacity-40">🖼️</span>
-                    <span className="text-xs text-slate-600">
-                      Copier dans public/projects/
-                    </span>
-                  </div>
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent" />
-
-                  {/* Status badge */}
-                  <div className="absolute top-3 left-3">
-                    <StatusBadge status={project.status} />
-                  </div>
-
-                  {/* Link buttons — appear on hover */}
-                  <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-200">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Voir sur GitHub"
-                        className="w-8 h-8 bg-slate-950/80 backdrop-blur-sm border border-slate-700 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:border-slate-500 transition-colors"
-                      >
-                        <GitHubIcon />
-                      </a>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Voir en ligne"
-                        className="w-8 h-8 bg-slate-950/80 backdrop-blur-sm border border-slate-700 rounded-lg flex items-center justify-center text-slate-300 hover:text-white hover:border-slate-500 transition-colors"
-                      >
-                        <ExternalIcon />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-col flex-1 p-5">
-                  {/* Tech chips */}
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {project.tech.map((t) => (
-                      <span key={t} className={`text-xs px-2.5 py-0.5 rounded-full border ${a.chip}`}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <h3 className="text-base font-semibold text-slate-100 mb-1.5">{project.name}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed flex-1">{project.description}</p>
-
-                  {/* Footer */}
-                  <div className="flex items-center gap-4 mt-4 pt-4 border-t border-slate-800">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-200 transition-colors"
-                      >
-                        <GitHubIcon />
-                        Code source
-                      </a>
-                    )}
-                    {project.live && (
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-200 transition-colors"
-                      >
-                        <ExternalIcon />
-                        Voir en ligne
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            )
-          })}
+                    <GitHubIcon />
+                    Code source
+                  </a>
+                )}
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs text-muted hover:text-accent transition-colors"
+                  >
+                    Voir en ligne ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ import Contact from './components/Contact'
 
 export default function App() {
   return (
-    <div className="bg-slate-950 text-slate-100 min-h-screen">
+    <div className="bg-ink text-paper min-h-screen">
       <Navbar />
       <main>
         <Hero />
