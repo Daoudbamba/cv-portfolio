@@ -1,4 +1,7 @@
+import { useEffect } from 'react'
 import SectionTitle from './SectionTitle'
+import Reveal from './Reveal'
+import { projects } from '../data/projects'
 
 const GitHubIcon = () => (
   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -6,66 +9,25 @@ const GitHubIcon = () => (
   </svg>
 )
 
-// Place tes captures dans public/projects/ avec ces noms exacts :
-//   shipbattle.png | pfe-immobilier.png | ecommerce.png | job-board.png | epitalk.png
-const projects = [
-  {
-    name: 'Billetterie',
-    description: "Plateforme de billetterie digitale pour le Palais de la Culture — API REST Spring Boot et front Next.js avec gestion des événements, réservations et paiements.",
-    tech: ['Spring Boot', 'Next.js', 'PostgreSQL', 'Docker'],
-    image: null,
-    github: 'https://github.com/Daoudbamba/palais-billetterie',
-    live: null,
-    status: 'en-cours',
-  },
-  {
-    name: 'Ship Battle',
-    description: 'Jeu de bataille navale en Java 2D, développé en équipe avec POO et logique métier avancée.',
-    tech: ['Java 2D', 'POO', 'Git'],
-    image: '/projects/shipbattle.png',
-    github: 'https://github.com/Daoudbamba/ShipBattle',
-    live: null,
-    status: 'termine',
-  },
-  {
-    name: 'E-Commerce Laravel',
-    description: "Boutique en ligne complète avec gestion du panier, commandes et catalogue produits. Conteneurisé avec Docker (PHP-FPM, Nginx, MySQL).",
-    tech: ['Laravel', 'PHP', 'MySQL', 'Docker', 'Blade'],
-    image: '/projects/ecommerce.png',
-    github: 'https://github.com/Daoudbamba/site-ecommerce-laravel',
-    live: null,
-    status: 'termine',
-  },
-  {
-    name: 'PFE Immobilier',
-    description: "Application web de gestion et réservation de biens immobiliers — CRUD complet, authentification, gestion des agents et des propriétés.",
-    tech: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
-    image: '/projects/pfe-immobilier.png',
-    github: 'https://github.com/Daoudbamba/Projet_de_fin_de_cycle',
-    live: null,
-    status: 'termine',
-  },
-  {
-    name: 'Job Board',
-    description: "Plateforme de recrutement full-stack — offres d'emploi, candidatures, espace recruteur et panel admin. API Flask + React avec authentification JWT.",
-    tech: ['React', 'Flask', 'Python', 'MySQL', 'TypeScript', 'Docker'],
-    image: '/projects/job-board.png',
-    github: 'https://github.com/Daoudbamba/T-WEB-501-PAR_4',
-    live: null,
-    status: 'en-cours',
-  },
-  {
-    name: 'EpiTalk',
-    description: "Plateforme de chat en temps réel inspirée de Discord — serveurs, channels, WebSocket, RBAC et messagerie instantanée. Score 30/31 (97%).",
-    tech: ['Rust (Axum)', 'Next.js', 'WebSocket', 'PostgreSQL', 'MongoDB'],
-    image: '/projects/epitalk.png',
-    github: 'https://github.com/Daoudbamba/epitalk',
-    live: null,
-    status: 'en-cours',
-  },
-]
-
 export default function Projects() {
+  useEffect(() => {
+    function handleHighlight(e) {
+      const ids = e.detail?.ids || []
+      const els = ids.map((id) => document.getElementById(`project-${id}`)).filter(Boolean)
+      if (els.length === 0) return
+
+      els[0].scrollIntoView({ behavior: 'smooth', block: 'center' })
+      els.forEach((el) => el.classList.add('project-highlight'))
+      const timeout = setTimeout(() => {
+        els.forEach((el) => el.classList.remove('project-highlight'))
+      }, 1700)
+      return () => clearTimeout(timeout)
+    }
+
+    window.addEventListener('portfolio:highlight-projects', handleHighlight)
+    return () => window.removeEventListener('portfolio:highlight-projects', handleHighlight)
+  }, [])
+
   return (
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
@@ -82,59 +44,68 @@ export default function Projects() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
-          {projects.map((project) => (
-            <article key={project.name} className="flex flex-col bg-ink p-8">
-              {project.image && (
-                <div className="h-40 mb-6 -mt-1 overflow-hidden bg-white/[0.03]">
-                  <img
-                    src={project.image}
-                    alt={`Aperçu ${project.name}`}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.style.display = 'none' }}
-                  />
+          {projects.map((project, i) => (
+            <Reveal key={project.id} delay={(i % 2) * 80} className="bg-ink">
+              <article
+                id={`project-${project.id}`}
+                className="flex flex-col bg-ink p-8 h-full transition-colors duration-300 hover:bg-surface"
+              >
+                {project.image && (
+                  <div className="h-40 mb-6 -mt-1 overflow-hidden bg-white/[0.03]">
+                    <img
+                      src={project.image}
+                      alt={`Aperçu ${project.name}`}
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none'
+                      }}
+                    />
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-serif text-lg font-semibold text-paper">{project.name}</h3>
+                  <span
+                    className={`font-mono text-[11px] uppercase tracking-widest ${
+                      project.status === 'en-cours' ? 'text-accent' : 'text-dim'
+                    }`}
+                  >
+                    {project.status === 'en-cours' ? 'En cours' : 'Terminé'}
+                  </span>
                 </div>
-              )}
 
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-serif text-lg font-semibold text-paper">{project.name}</h3>
-                <span className={`font-mono text-[11px] uppercase tracking-widest ${project.status === 'en-cours' ? 'text-accent' : 'text-dim'}`}>
-                  {project.status === 'en-cours' ? 'En cours' : 'Terminé'}
-                </span>
-              </div>
+                <p className="font-serif text-[15px] text-muted leading-relaxed mb-5 flex-1">
+                  {project.description}
+                </p>
 
-              <p className="font-serif text-[15px] text-muted leading-relaxed mb-5 flex-1">
-                {project.description}
-              </p>
+                <p className="font-mono text-xs text-dim tracking-wide mb-6">{project.tech.join(' · ')}</p>
 
-              <p className="font-mono text-xs text-dim tracking-wide mb-6">
-                {project.tech.join(' · ')}
-              </p>
-
-              <div className="flex items-center gap-6 pt-5 border-t border-white/10">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 font-mono text-xs text-muted hover:text-accent transition-colors"
-                  >
-                    <GitHubIcon />
-                    Code source
-                  </a>
-                )}
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-xs text-muted hover:text-accent transition-colors"
-                  >
-                    Voir en ligne ↗
-                  </a>
-                )}
-              </div>
-            </article>
+                <div className="flex items-center gap-6 pt-5 border-t border-white/10">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 font-mono text-xs text-muted hover:text-accent transition-colors"
+                    >
+                      <GitHubIcon />
+                      Code source
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-muted hover:text-accent transition-colors"
+                    >
+                      Voir en ligne ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

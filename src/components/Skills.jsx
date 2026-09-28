@@ -1,32 +1,55 @@
 import SectionTitle from './SectionTitle'
+import Reveal from './Reveal'
 
 const skillCategories = [
   {
-    title: 'Backend',
+    title: 'IA & Data',
     skills: [
-      'Rust (Axum)', 'Java (Spring Boot)', 'PHP (Symfony, Laravel)',
-      'Python', 'API REST', 'WebSocket', 'PostgreSQL', 'MongoDB', 'MySQL',
+      { label: 'Python (pandas, numpy)', projects: ['rag-assistant', 'job-board'] },
+      { label: 'LLMs & Prompt Engineering', projects: ['rag-assistant'] },
+      { label: 'Agents IA / Workflows agentiques', projects: ['rag-assistant'] },
+      { label: 'Intégration APIs IA', projects: ['rag-assistant'] },
+      { label: 'SQL / PostgreSQL / MongoDB', projects: ['rag-assistant', 'epitalk', 'billetterie'] },
+      { label: 'Pipelines de données', projects: ['rag-assistant'] },
+      { label: 'Veille & benchmarks IA', projects: [] },
     ],
   },
   {
-    title: 'Frontend',
+    title: 'Backend & API',
     skills: [
-      'JavaScript', 'TypeScript', 'React.js', 'Next.js',
-      'HTML / CSS', 'Responsive UI', 'Tailwind CSS',
+      { label: 'Rust / Axum (architecture async)', projects: ['epitalk'] },
+      { label: 'Java (Spring Boot)', projects: ['billetterie'] },
+      { label: 'PHP (Symfony, Laravel)', projects: ['ecommerce', 'pfe-immobilier'] },
+      { label: 'API REST / WebSocket temps réel', projects: ['epitalk', 'billetterie', 'job-board'] },
+      { label: 'JWT · bcrypt · RBAC', projects: ['epitalk', 'job-board'] },
+      { label: '29 tests automatisés', projects: ['epitalk'] },
     ],
   },
   {
     title: 'Cloud & DevOps',
     skills: [
-      'Docker', 'Kubernetes', 'CI/CD', 'Jenkins',
-      'GitHub Actions', 'Linux', 'Postman', "Déploiement d'API",
+      { label: 'Docker / Kubernetes (notions)', projects: ['epitalk', 'billetterie', 'ecommerce', 'job-board', 'rag-assistant'] },
+      { label: 'Linux — Administration', projects: [] },
+      { label: 'CI/CD : GitHub Actions, Jenkins', projects: ['billetterie', 'job-board', 'rag-assistant'] },
+      { label: 'Git / GitHub / GitOps', projects: [] },
+      { label: 'AWS / Azure / GCP (notions)', projects: [] },
     ],
   },
   {
-    title: 'Outils & soft skills',
+    title: 'Frontend',
     skills: [
-      'Git / GitHub', 'Jira', 'Figma',
-      "Travail d'équipe", 'Adaptabilité', 'Autonomie', 'Curiosité',
+      { label: 'TypeScript / JavaScript', projects: ['job-board', 'pfe-immobilier'] },
+      { label: 'React.js / Next.js', projects: ['billetterie', 'job-board', 'epitalk', 'rag-assistant'] },
+      { label: 'Zustand · TailwindCSS · shadcn/ui', projects: ['rag-assistant'] },
+    ],
+  },
+  {
+    title: 'Soft skills',
+    skills: [
+      { label: 'Curiosité & veille active', projects: [] },
+      { label: 'Proactivité & autonomie', projects: [] },
+      { label: "Esprit d'analyse", projects: [] },
+      { label: 'Travail en équipe', projects: [] },
     ],
   },
 ]
@@ -36,33 +59,69 @@ const languages = [
   { lang: 'Anglais', level: 'Intermédiaire (A2)', pct: 35 },
 ]
 
+function goToProjects(ids) {
+  if (!ids || ids.length === 0) return
+  window.dispatchEvent(new CustomEvent('portfolio:highlight-projects', { detail: { ids } }))
+}
+
+function SkillTag({ skill, index }) {
+  const clickable = skill.projects.length > 0
+
+  return (
+    <button
+      type="button"
+      onClick={() => goToProjects(skill.projects)}
+      disabled={!clickable}
+      title={clickable ? 'Voir le(s) projet(s) associé(s)' : undefined}
+      className={`group relative inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-xs leading-none transition-all duration-300 ease-out animate-fade-in-up
+        ${
+          clickable
+            ? 'border-white/15 text-muted hover:text-ink hover:bg-accent hover:border-accent hover:-translate-y-0.5 hover:shadow-glow cursor-pointer'
+            : 'border-white/5 text-dim cursor-default'
+        }`}
+      style={{ animationDelay: `${index * 40}ms` }}
+    >
+      {skill.label}
+      {clickable && (
+        <span className="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
+          ↗
+        </span>
+      )}
+    </button>
+  )
+}
+
 export default function Skills() {
   return (
     <section id="skills" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionTitle number="02">Compétences</SectionTitle>
+        <p className="font-mono text-xs text-dim mb-10 -mt-8">
+          Les compétences soulignées <span className="text-accent">↗</span> renvoient vers un projet concret.
+        </p>
 
         <div className="flex flex-col divide-y divide-white/10 border-t border-white/10">
-          {skillCategories.map((cat) => (
-            <div
-              key={cat.title}
-              className="flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10 py-7"
-            >
-              <div className="flex items-center gap-3 shrink-0 sm:w-48">
-                <span className="w-1 h-3.5 bg-accent inline-block" />
-                <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                  {cat.title}
-                </span>
+          {skillCategories.map((cat, ci) => (
+            <Reveal key={cat.title} delay={ci * 60}>
+              <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-10 py-7">
+                <div className="flex items-center gap-3 shrink-0 sm:w-48 sm:pt-1.5">
+                  <span className="w-1 h-3.5 bg-accent inline-block" />
+                  <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                    {cat.title}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {cat.skills.map((skill, i) => (
+                    <SkillTag key={skill.label} skill={skill} index={i} />
+                  ))}
+                </div>
               </div>
-              <p className="font-serif text-lg text-muted leading-relaxed">
-                {cat.skills.join(' · ')}
-              </p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Languages */}
-        <div className="mt-16">
+        <Reveal delay={120} className="mt-16">
           <div className="flex items-center gap-3 mb-8">
             <span className="w-1 h-3.5 bg-accent inline-block" />
             <span className="font-mono text-xs uppercase tracking-widest text-muted">Langues</span>
@@ -75,12 +134,15 @@ export default function Skills() {
                   <span className="text-dim">{l.level}</span>
                 </div>
                 <div className="h-px bg-white/10">
-                  <div className="h-px bg-accent" style={{ width: `${l.pct}%` }} />
+                  <div
+                    className="h-px bg-accent transition-all duration-1000 ease-out"
+                    style={{ width: `${l.pct}%` }}
+                  />
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

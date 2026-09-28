@@ -1,4 +1,5 @@
 import SectionTitle from './SectionTitle'
+import Reveal from './Reveal'
 
 const experiences = [
   {
@@ -38,26 +39,28 @@ export default function Experience() {
 
         <div className="flex flex-col gap-8">
           {experiences.map((exp, i) => (
-            <div key={i} className="border border-white/10 p-8 hover:border-accent/40 transition-colors">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-paper">{exp.title}</h3>
-                  <div className="font-mono text-xs text-accent mt-2">
-                    {exp.company} — {exp.location}
+            <Reveal key={i} delay={i * 80}>
+              <div className="border border-white/10 p-8 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-glow">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold text-paper">{exp.title}</h3>
+                    <div className="font-mono text-xs text-accent mt-2">
+                      {exp.company} — {exp.location}
+                    </div>
                   </div>
+                  <span className="font-mono text-xs text-dim shrink-0">{exp.period}</span>
                 </div>
-                <span className="font-mono text-xs text-dim shrink-0">{exp.period}</span>
-              </div>
 
-              <ul className="flex flex-col gap-2.5">
-                {exp.tasks.map((task, j) => (
-                  <li key={j} className="flex items-start gap-3 font-serif text-[15px] text-muted">
-                    <span className="text-accent shrink-0">—</span>
-                    {task}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul className="flex flex-col gap-2.5">
+                  {exp.tasks.map((task, j) => (
+                    <li key={j} className="flex items-start gap-3 font-serif text-[15px] text-muted">
+                      <span className="text-accent shrink-0">—</span>
+                      {task}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -18,6 +18,7 @@ yarn-error.log*
 # Éditeur
 .vscode/
 .idea/
+.claude/
 *.suo
 *.ntvs*
 *.njsproj

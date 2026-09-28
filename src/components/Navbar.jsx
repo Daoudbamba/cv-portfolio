@@ -29,7 +29,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-ink border-b border-white/10' : 'bg-transparent border-b border-transparent'
+        scrolled ? 'bg-ink/90 backdrop-blur border-b border-white/10' : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -49,7 +49,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="font-mono text-xs uppercase tracking-widest text-muted hover:text-paper transition-colors"
+              className="relative font-mono text-xs uppercase tracking-widest text-muted hover:text-paper transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </a>

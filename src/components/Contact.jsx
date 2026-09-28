@@ -4,7 +4,7 @@ import SectionTitle from './SectionTitle'
 import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY } from '../emailjsConfig'
 
 const contactItems = [
-  { label: 'Email', value: 'daouda.bamba@epitech.eu', href: 'mailto:daouda.bamba@epitech.eu' },
+  { label: 'Email', value: 'bambaame@gmail.com', href: 'mailto:bambaame@gmail.com' },
   { label: 'Téléphone', value: '+33 7 69 60 76 44', href: 'tel:+33769607644' },
   { label: 'Localisation', value: 'Paris, France', href: null },
   { label: 'GitHub', value: 'github.com/Daoudbamba', href: 'https://github.com/Daoudbamba' },
@@ -42,8 +42,8 @@ export default function Contact() {
             <p className="font-serif text-lg leading-relaxed text-muted">
               Je recherche une <span className="text-paper">alternance de 24 mois</span> dès
               septembre 2026, dans le cadre de mon{' '}
-              <span className="text-accent">Master Cloud à EPITECH Paris</span>. N'hésitez pas à
-              me contacter !
+              <span className="text-accent">Master IA &amp; Big Data à l'ESGI Paris</span>.
+              N'hésitez pas à me contacter !
             </p>
 
             {/* Alternance info */}
@@ -51,7 +51,7 @@ export default function Contact() {
               <p className="font-mono text-xs uppercase tracking-widest text-dim mb-2">
                 Rythme alternance
               </p>
-              <p className="font-serif text-lg text-paper">1 jour école / 4 jours entreprise</p>
+              <p className="font-serif text-lg text-paper">1 semaine école / 3 semaines entreprise</p>
               <p className="font-mono text-xs text-dim mt-1">Dès septembre 2026</p>
             </div>
 

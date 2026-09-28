@@ -1,14 +1,15 @@
 import SectionTitle from './SectionTitle'
+import Reveal from './Reveal'
 
 const education = [
   {
-    degree: 'Master of Science — Spécialisation Cloud',
-    school: 'EPITECH Paris',
-    period: '09/2025 → 09/2028',
+    degree: 'Master of Science — Intelligence Artificielle & Big Data',
+    school: 'ESGI Paris',
+    period: '09/2026 → 09/2028 (M1 → M2)',
     current: true,
     description:
-      "Cycle composé d'un Pré-Master (2025–2026) préparant l'entrée en Master, suivi du Master of Science (2026–2028). Formation orientée projets couvrant l'architecture distribuée, la virtualisation, la conteneurisation, l'orchestration et les pratiques DevOps.",
-    tags: ['Cloud', 'DevOps', 'Architecture distribuée', 'Docker', 'Kubernetes', 'Orchestration'],
+      "Cycle orienté data science, machine learning, big data et deep learning.",
+    tags: ['Data Science', 'Machine Learning', 'Big Data', 'Deep Learning'],
   },
   {
     degree: 'Licence 3 — Développement Web & Réseaux Informatiques',
@@ -29,22 +30,24 @@ export default function Education() {
 
         <div className="flex flex-col gap-8">
           {education.map((edu, i) => (
-            <div key={i} className="border border-white/10 p-8 hover:border-accent/40 transition-colors">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
-                <div>
-                  <h3 className="font-serif text-xl font-semibold text-paper">{edu.degree}</h3>
-                  <div className="font-mono text-xs text-accent mt-2">{edu.school}</div>
+            <Reveal key={i} delay={i * 80}>
+              <div className="border border-white/10 p-8 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-glow">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold text-paper">{edu.degree}</h3>
+                    <div className="font-mono text-xs text-accent mt-2">{edu.school}</div>
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0 font-mono text-xs text-dim">
+                    <span>{edu.period}</span>
+                    {edu.current && <span className="text-accent">— en cours</span>}
+                  </div>
                 </div>
-                <div className="flex items-center gap-3 shrink-0 font-mono text-xs text-dim">
-                  <span>{edu.period}</span>
-                  {edu.current && <span className="text-accent">— en cours</span>}
-                </div>
+
+                <p className="font-serif text-[15px] text-muted leading-relaxed mb-5">{edu.description}</p>
+
+                <p className="font-mono text-xs text-dim tracking-wide">{edu.tags.join(' · ')}</p>
               </div>
-
-              <p className="font-serif text-[15px] text-muted leading-relaxed mb-5">{edu.description}</p>
-
-              <p className="font-mono text-xs text-dim tracking-wide">{edu.tags.join(' · ')}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
