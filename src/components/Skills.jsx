@@ -5,13 +5,14 @@ const skillCategories = [
   {
     title: 'IA & Data',
     skills: [
-      { label: 'Python (pandas, numpy)', projects: ['rag-assistant', 'job-board'] },
-      { label: 'LLMs & Prompt Engineering', projects: ['rag-assistant'] },
-      { label: 'Agents IA / Workflows agentiques', projects: ['rag-assistant'] },
-      { label: 'Intégration APIs IA', projects: ['rag-assistant'] },
-      { label: 'SQL / PostgreSQL / MongoDB', projects: ['rag-assistant', 'epitalk', 'billetterie'] },
-      { label: 'Pipelines de données', projects: ['rag-assistant'] },
-      { label: 'Veille & benchmarks IA', projects: [] },
+      { label: 'Python (pandas, numpy)', projects: ['rag-assistant', 'job-board', 'chomage-dashboard', 'attrition-ml'] },
+      { label: 'LLMs & Prompt Engineering', projects: ['rag-assistant', 'job-offer-agent'] },
+      { label: 'Agents IA / Workflows agentiques', projects: ['rag-assistant', 'job-offer-agent'] },
+      { label: 'Intégration APIs IA', projects: ['rag-assistant', 'job-offer-agent'] },
+      { label: 'Machine Learning (scikit-learn)', projects: ['attrition-ml'] },
+      { label: 'SQL / PostgreSQL / MongoDB', projects: ['rag-assistant', 'epitalk', 'billetterie', 'chomage-dashboard'] },
+      { label: 'Pipelines de données', projects: ['rag-assistant', 'chomage-dashboard'] },
+      { label: 'Veille & benchmarks IA', projects: ['attrition-ml'] },
     ],
   },
   {
@@ -20,7 +21,7 @@ const skillCategories = [
       { label: 'Rust / Axum (architecture async)', projects: ['epitalk'] },
       { label: 'Java (Spring Boot)', projects: ['billetterie'] },
       { label: 'PHP (Symfony, Laravel)', projects: ['ecommerce', 'pfe-immobilier'] },
-      { label: 'API REST / WebSocket temps réel', projects: ['epitalk', 'billetterie', 'job-board'] },
+      { label: 'API REST / WebSocket temps réel', projects: ['epitalk', 'billetterie', 'job-board', 'chomage-dashboard', 'attrition-ml', 'job-offer-agent'] },
       { label: 'JWT · bcrypt · RBAC', projects: ['epitalk', 'job-board'] },
       { label: '29 tests automatisés', projects: ['epitalk'] },
     ],
@@ -28,9 +29,9 @@ const skillCategories = [
   {
     title: 'Cloud & DevOps',
     skills: [
-      { label: 'Docker / Kubernetes (notions)', projects: ['epitalk', 'billetterie', 'ecommerce', 'job-board', 'rag-assistant'] },
+      { label: 'Docker / Kubernetes (notions)', projects: ['epitalk', 'billetterie', 'ecommerce', 'job-board', 'rag-assistant', 'chomage-dashboard', 'attrition-ml', 'job-offer-agent'] },
       { label: 'Linux — Administration', projects: [] },
-      { label: 'CI/CD : GitHub Actions, Jenkins', projects: ['billetterie', 'job-board', 'rag-assistant'] },
+      { label: 'CI/CD : GitHub Actions, Jenkins', projects: ['billetterie', 'job-board', 'rag-assistant', 'chomage-dashboard', 'attrition-ml', 'job-offer-agent'] },
       { label: 'Git / GitHub / GitOps', projects: [] },
       { label: 'AWS / Azure / GCP (notions)', projects: [] },
     ],
@@ -38,8 +39,8 @@ const skillCategories = [
   {
     title: 'Frontend',
     skills: [
-      { label: 'TypeScript / JavaScript', projects: ['job-board', 'pfe-immobilier'] },
-      { label: 'React.js / Next.js', projects: ['billetterie', 'job-board', 'epitalk', 'rag-assistant'] },
+      { label: 'TypeScript / JavaScript', projects: ['job-board', 'pfe-immobilier', 'chomage-dashboard', 'job-offer-agent'] },
+      { label: 'React.js / Next.js', projects: ['billetterie', 'job-board', 'epitalk', 'rag-assistant', 'chomage-dashboard', 'job-offer-agent'] },
       { label: 'Zustand · TailwindCSS · shadcn/ui', projects: ['rag-assistant'] },
     ],
   },

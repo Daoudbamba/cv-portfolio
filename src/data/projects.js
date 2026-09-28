@@ -1,5 +1,6 @@
 // Place tes captures dans public/projects/ avec ces noms exacts :
 //   shipbattle.png | pfe-immobilier.png | ecommerce.png | job-board.png | epitalk.png
+//   chomage-dashboard.png | attrition-ml.png | job-offer-agent.png
 export const projects = [
   {
     id: 'rag-assistant',
@@ -9,6 +10,39 @@ export const projects = [
     tech: ['Python', 'FastAPI', 'PostgreSQL / pgvector', 'Next.js', 'Docker'],
     image: null,
     github: 'https://github.com/Daoudbamba/docs-ai-assistant',
+    live: null,
+    status: 'termine',
+  },
+  {
+    id: 'chomage-dashboard',
+    name: 'Observatoire du chômage',
+    description:
+      "Dashboard d'analyse du taux de chômage en France (région/département) — pipeline ETL sur données réelles INSEE depuis 1982, API FastAPI, visualisations Next.js/Recharts.",
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'Recharts', 'Docker'],
+    image: '/projects/chomage-dashboard.png',
+    github: 'https://github.com/Daoudbamba/chomage-dashboard',
+    live: null,
+    status: 'termine',
+  },
+  {
+    id: 'attrition-ml',
+    name: "Prédiction d'attrition",
+    description:
+      "Modèle de classification pour prédire le départ d'employés — exploration, comparaison régression logistique/forêt aléatoire, évaluation par ROC-AUC, API de prédiction FastAPI.",
+    tech: ['Python', 'scikit-learn', 'pandas', 'FastAPI'],
+    image: '/projects/attrition-ml.png',
+    github: 'https://github.com/Daoudbamba/attrition-ml',
+    live: null,
+    status: 'termine',
+  },
+  {
+    id: 'job-offer-agent',
+    name: 'Agent de candidature',
+    description:
+      "Agent IA à function calling : lit mon profil, compare les compétences d'une offre aux miennes, recherche l'entreprise et rédige une candidature adaptée — en choisissant lui-même l'enchaînement des outils.",
+    tech: ['Python', 'FastAPI', 'Gemini API', 'Next.js', 'Docker'],
+    image: '/projects/job-offer-agent.png',
+    github: 'https://github.com/Daoudbamba/job-offer-agent',
     live: null,
     status: 'termine',
   },
