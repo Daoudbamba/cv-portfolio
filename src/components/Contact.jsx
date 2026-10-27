@@ -1,26 +1,54 @@
 import { useState, useRef } from 'react'
 import emailjs from '@emailjs/browser'
 import SectionTitle from './SectionTitle'
-import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY } from '../emailjsConfig'
+import Reveal from './Reveal'
+import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_CONFIGURED } from '../emailjsConfig'
+
+const EMAIL = 'bambaame@gmail.com'
 
 const contactItems = [
-  { label: 'Email', value: 'bambaame@gmail.com', href: 'mailto:bambaame@gmail.com' },
+  { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
   { label: 'Téléphone', value: '+33 7 69 60 76 44', href: 'tel:+33769607644' },
-  { label: 'Localisation', value: 'Paris, France', href: null },
   { label: 'GitHub', value: 'github.com/Daoudbamba', href: 'https://github.com/Daoudbamba' },
+  { label: 'Localisation', value: 'Paris, France', href: null },
 ]
+
+const fieldClass =
+  'w-full bg-transparent border-b border-white/20 py-2.5 font-sans text-paper placeholder:text-dim focus:outline-none focus:border-accent transition-colors'
+const labelClass = 'font-mono text-[11px] uppercase tracking-widest text-muted block mb-2'
 
 export default function Contact() {
   const formRef = useRef(null)
-  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [status, setStatus] = useState('idle') // idle | sending | success | mailto | error
+  const [copied, setCopied] = useState(false)
   const [formData, setFormData] = useState({ from_name: '', from_email: '', message: '' })
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
+
+    // Without EmailJS keys (e.g. not set on Vercel), fall back to the visitor's mail client.
+    if (!EMAILJS_CONFIGURED) {
+      const subject = `Contact depuis le portfolio — ${formData.from_name}`
+      const body = `${formData.message}\n\n${formData.from_name}\n${formData.from_email}`
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setStatus('mailto')
+      return
+    }
+
     setStatus('sending')
     try {
       await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY)
@@ -32,136 +60,170 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 px-6">
+    <section id="contact" className="py-24 px-6 border-t border-white/5" aria-labelledby="contact-title">
       <div className="max-w-6xl mx-auto">
-        <SectionTitle number="06">Contact</SectionTitle>
+        <SectionTitle number="07 — Contact" id="contact-title">
+          Parlons de votre alternance
+        </SectionTitle>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Left: info + form */}
-          <div className="flex flex-col gap-10">
-            <p className="font-serif text-lg leading-relaxed text-muted">
-              Je recherche une <span className="text-paper">alternance de 24 mois</span> dès
-              septembre 2026, dans le cadre de mon{' '}
-              <span className="text-accent">Master IA &amp; Big Data à l'ESGI Paris</span>.
-              N'hésitez pas à me contacter !
+          {/* Left: availability + direct contact */}
+          <Reveal className="flex flex-col gap-10">
+            <p className="font-sans text-lg leading-relaxed text-muted">
+              Je recherche une <span className="text-paper">alternance en Data Engineering / IA</span> dans le cadre
+              de mon <span className="text-accent">Master IA &amp; Big Data à l'ESGI Paris</span> (M1 → M2), et je
+              reste ouvert à un stage en rythme alterné. Le plus simple : un email, je réponds rapidement.
             </p>
 
-            {/* Alternance info */}
-            <div className="border-l-2 border-accent pl-6 py-1">
-              <p className="font-mono text-xs uppercase tracking-widest text-dim mb-2">
-                Rythme alternance
-              </p>
-              <p className="font-serif text-lg text-paper">1 semaine école / 3 semaines entreprise</p>
-              <p className="font-mono text-xs text-dim mt-1">Dès septembre 2026</p>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="border-l-2 border-accent pl-5 py-1">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-muted mb-1.5">Disponibilité</p>
+                <p className="font-sans text-paper font-semibold">Dès maintenant</p>
+              </div>
+              <div className="border-l-2 border-accent2 pl-5 py-1">
+                <p className="font-mono text-[11px] uppercase tracking-widest text-muted mb-1.5">Rythme</p>
+                <p className="font-sans text-paper font-semibold">1 semaine école / 3 semaines entreprise</p>
+              </div>
             </div>
 
-            {/* Contact items */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 pt-6 border-t border-white/10">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href={`mailto:${EMAIL}`} className="btn-primary">
+                Écrire un email <span className="btn-icon" aria-hidden="true">→</span>
+              </a>
+              <button type="button" onClick={copyEmail} className="btn-ghost" aria-live="polite">
+                {copied ? 'Adresse copiée ✓' : "Copier l'adresse"}
+              </button>
+            </div>
+
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 pt-8 border-t border-white/10">
               {contactItems.map((item) => (
                 <div key={item.label}>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-dim mb-1.5">
-                    {item.label}
-                  </p>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target={item.href.startsWith('http') ? '_blank' : undefined}
-                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="font-serif text-paper hover:text-accent transition-colors break-all"
-                    >
-                      {item.value}
-                    </a>
-                  ) : (
-                    <span className="font-serif text-paper">{item.value}</span>
-                  )}
+                  <dt className="font-mono text-[11px] uppercase tracking-widest text-muted mb-1.5">{item.label}</dt>
+                  <dd>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        className="font-sans text-paper hover:text-accent transition-colors break-all"
+                      >
+                        {item.value}
+                        {item.href.startsWith('http') && <span aria-hidden="true"> ↗</span>}
+                      </a>
+                    ) : (
+                      <span className="font-sans text-paper">{item.value}</span>
+                    )}
+                  </dd>
                 </div>
               ))}
-            </div>
-          </div>
+            </dl>
+          </Reveal>
 
           {/* Right: contact form */}
-          <div>
-            <h3 className="font-serif text-lg font-semibold text-paper mb-8">Envoyer un message</h3>
+          <Reveal delay={100}>
+            <div className="card p-6 sm:p-8">
+              <h3 className="font-serif text-2xl font-semibold text-paper mb-2">Envoyer un message</h3>
+              <p className="font-sans text-sm text-muted mb-8">Trois champs, rien de plus.</p>
 
-            {status === 'success' ? (
-              <div className="flex flex-col items-start gap-3 py-10 border-t border-white/10">
-                <p className="font-serif text-lg text-paper">Message envoyé.</p>
-                <p className="font-mono text-xs text-dim">Je te répondrai dans les plus brefs délais.</p>
-                <button
-                  onClick={() => setStatus('idle')}
-                  className="mt-3 font-mono text-xs text-accent border-b border-accent/40 hover:border-accent transition-colors pb-0.5"
-                >
-                  Envoyer un autre message
-                </button>
-              </div>
-            ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-6 border-t border-white/10 pt-8">
-                <div>
-                  <label className="font-mono text-[11px] uppercase tracking-widest text-dim block mb-2">
-                    Nom
-                  </label>
-                  <input
-                    type="text"
-                    name="from_name"
-                    value={formData.from_name}
-                    onChange={handleChange}
-                    required
-                    placeholder="Votre nom"
-                    className="w-full bg-transparent border-b border-white/20 py-2 font-serif text-paper placeholder-dim focus:outline-none focus:border-accent transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="font-mono text-[11px] uppercase tracking-widest text-dim block mb-2">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    name="from_email"
-                    value={formData.from_email}
-                    onChange={handleChange}
-                    required
-                    placeholder="votre@email.com"
-                    className="w-full bg-transparent border-b border-white/20 py-2 font-serif text-paper placeholder-dim focus:outline-none focus:border-accent transition-colors"
-                  />
-                </div>
-                <div>
-                  <label className="font-mono text-[11px] uppercase tracking-widest text-dim block mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={4}
-                    placeholder="Votre message..."
-                    className="w-full bg-transparent border-b border-white/20 py-2 font-serif text-paper placeholder-dim focus:outline-none focus:border-accent transition-colors resize-none"
-                  />
-                </div>
-
-                {status === 'error' && (
-                  <p className="font-mono text-xs text-red-400">
-                    Une erreur s'est produite. Réessaie ou contacte-moi directement par email.
+              {status === 'success' || status === 'mailto' ? (
+                <div className="flex flex-col items-start gap-3 py-6 border-t border-white/10" role="status">
+                  <p className="font-sans text-lg text-paper">
+                    {status === 'success' ? 'Message envoyé, merci !' : 'Votre messagerie s’ouvre avec le message prérempli.'}
                   </p>
-                )}
+                  <p className="font-sans text-sm text-muted">
+                    {status === 'success'
+                      ? 'Je vous réponds dans les plus brefs délais.'
+                      : `Si rien ne s'ouvre, écrivez-moi directement à ${EMAIL}.`}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="mt-3 font-mono text-xs text-accent border-b border-accent/40 hover:border-accent transition-colors pb-0.5"
+                  >
+                    Envoyer un autre message
+                  </button>
+                </div>
+              ) : (
+                <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-6">
+                  <div>
+                    <label htmlFor="from_name" className={labelClass}>
+                      Nom
+                    </label>
+                    <input
+                      id="from_name"
+                      type="text"
+                      name="from_name"
+                      autoComplete="name"
+                      value={formData.from_name}
+                      onChange={handleChange}
+                      required
+                      placeholder="Votre nom"
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="from_email" className={labelClass}>
+                      Email
+                    </label>
+                    <input
+                      id="from_email"
+                      type="email"
+                      name="from_email"
+                      autoComplete="email"
+                      value={formData.from_email}
+                      onChange={handleChange}
+                      required
+                      placeholder="votre@email.com"
+                      className={fieldClass}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="message" className={labelClass}>
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={4}
+                      placeholder="Votre message..."
+                      className={`${fieldClass} resize-none`}
+                    />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="self-start bg-accent text-ink font-mono text-sm font-semibold px-7 py-3.5 hover:bg-paper disabled:opacity-50 disabled:cursor-not-allowed transition-colors mt-2"
-                >
-                  {status === 'sending' ? 'Envoi en cours...' : 'Envoyer ↗'}
-                </button>
-              </form>
-            )}
-          </div>
+                  {status === 'error' && (
+                    <p className="font-sans text-sm text-red-300" role="alert">
+                      L'envoi a échoué. Écrivez-moi directement à{' '}
+                      <a href={`mailto:${EMAIL}`} className="underline">
+                        {EMAIL}
+                      </a>
+                      .
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={status === 'sending'}
+                    className="btn-primary self-start disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {status === 'sending' ? 'Envoi en cours…' : 'Envoyer'}
+                    <span className="btn-icon" aria-hidden="true">
+                      →
+                    </span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </Reveal>
         </div>
 
         {/* Footer */}
-        <div className="mt-24 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-dim">
+        <footer className="mt-24 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
           <p>© 2026 Daouda Bamba</p>
-          <p>Conçu avec React &amp; Tailwind CSS</p>
-        </div>
+          <p>React · Tailwind CSS · déployé sur Vercel</p>
+        </footer>
       </div>
     </section>
   )
