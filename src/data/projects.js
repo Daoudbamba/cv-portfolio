@@ -1,12 +1,23 @@
-// Place tes captures dans public/projects/ avec ces noms exacts :
-//   shipbattle.png | pfe-immobilier.png | ecommerce.png | job-board.png | epitalk.png
-//   chomage-dashboard.png | attrition-ml.png | job-offer-agent.png
+// Captures dans public/projects/. Les projets `featured` sont présentés en grand,
+// avec le problème traité, la solution et les points techniques vérifiables dans le code.
 export const projects = [
   {
     id: 'rag-assistant',
+    featured: true,
+    category: 'IA · RAG',
     name: 'Assistant documentaire RAG',
     description:
       "Assistant qui répond à des questions à partir de documents indexés : extraction, découpage, embeddings, recherche vectorielle PostgreSQL/pgvector et génération LLM avec citation systématique des sources.",
+    problem:
+      "Retrouver une information précise dans un ensemble de documents prend du temps, et un LLM seul peut inventer une réponse.",
+    solution:
+      "Les documents sont découpés et indexés sous forme de vecteurs. À chaque question, les passages les plus proches sont retrouvés puis transmis au LLM, qui répond en citant ses sources.",
+    highlights: [
+      'Extraction du texte (PDF, texte) et découpage en fragments',
+      'Embeddings et recherche vectorielle avec PostgreSQL / pgvector',
+      'Réponses générées avec citation systématique des sources',
+      'Compatible Ollama (100 % local), tests unitaires et CI GitHub Actions',
+    ],
     tech: ['Python', 'FastAPI', 'PostgreSQL / pgvector', 'Next.js', 'Docker'],
     image: null,
     github: 'https://github.com/Daoudbamba/docs-ai-assistant',
@@ -15,11 +26,24 @@ export const projects = [
   },
   {
     id: 'chomage-dashboard',
+    featured: true,
+    category: 'Data engineering · Dataviz',
     name: 'Observatoire du chômage',
     description:
       "Dashboard d'analyse du taux de chômage en France (région/département) — pipeline ETL sur données réelles INSEE depuis 1982, API FastAPI, visualisations Next.js/Recharts.",
-    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Next.js', 'Recharts', 'Docker'],
-    image: '/projects/chomage-dashboard.png',
+    problem:
+      "Les taux de chômage localisés de l'INSEE sont publiés dans des classeurs Excel, peu pratiques pour comparer des territoires ou suivre une tendance.",
+    solution:
+      'Un pipeline ETL charge les séries dans PostgreSQL, une API FastAPI les expose, et un tableau de bord Next.js permet de les explorer.',
+    highlights: [
+      'Données réelles INSEE : régions et départements, depuis 1982',
+      'ETL Python / pandas avec chargement idempotent dans PostgreSQL',
+      'API FastAPI consommée par le front Next.js',
+      'Carte des départements, évolution régionale et classements (Recharts)',
+    ],
+    tech: ['Python', 'pandas', 'FastAPI', 'PostgreSQL', 'Next.js', 'Recharts', 'Docker'],
+    image: '/projects/chomage-dashboard.webp',
+    imageAlt: "Capture du tableau de bord : titre, taux national et carte des départements colorée selon le taux de chômage",
     github: 'https://github.com/Daoudbamba/chomage-dashboard',
     live: null,
     status: 'termine',
@@ -48,14 +72,14 @@ export const projects = [
   },
   {
     id: 'billetterie',
-    name: 'Billetterie',
+    name: 'Billetterie — Palais de la Culture',
     description:
       "Plateforme de billetterie digitale pour le Palais de la Culture — API REST Spring Boot et front Next.js avec gestion des événements, réservations et paiements.",
     tech: ['Spring Boot', 'Next.js', 'PostgreSQL', 'Docker'],
-    image: null,
+    image: '/projects/billetterie.webp',
     github: 'https://github.com/Daoudbamba/palais-billetterie',
     live: null,
-    status: 'en-cours',
+    status: 'termine',
   },
   {
     id: 'shipbattle',
@@ -98,7 +122,7 @@ export const projects = [
     image: '/projects/job-board.png',
     github: 'https://github.com/Daoudbamba/T-WEB-501-PAR_4',
     live: null,
-    status: 'en-cours',
+    status: 'termine',
   },
   {
     id: 'epitalk',
@@ -109,6 +133,6 @@ export const projects = [
     image: '/projects/epitalk.png',
     github: 'https://github.com/Daoudbamba/epitalk',
     live: null,
-    status: 'en-cours',
+    status: 'termine',
   },
 ]
