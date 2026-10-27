@@ -1,5 +1,5 @@
 import SectionTitle from './SectionTitle'
-import Reveal from './Reveal'
+import { Timeline, TimelineItem } from './Timeline'
 
 const experiences = [
   {
@@ -33,36 +33,37 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionTitle number="03">Expérience</SectionTitle>
-
-        <div className="flex flex-col gap-8">
-          {experiences.map((exp, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <div className="border border-white/10 p-8 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-glow">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-6">
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-paper">{exp.title}</h3>
-                    <div className="font-mono text-xs text-accent mt-2">
-                      {exp.company} — {exp.location}
-                    </div>
-                  </div>
-                  <span className="font-mono text-xs text-dim shrink-0">{exp.period}</span>
-                </div>
-
-                <ul className="flex flex-col gap-2.5">
-                  {exp.tasks.map((task, j) => (
-                    <li key={j} className="flex items-start gap-3 font-serif text-[15px] text-muted">
-                      <span className="text-accent shrink-0">—</span>
-                      {task}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
+    <section id="experience" className="py-24 px-6 border-t border-white/5" aria-labelledby="experience-title">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-x-16">
+        <div>
+          <SectionTitle number="04 — Expérience" id="experience-title">
+            Expérience professionnelle
+          </SectionTitle>
+          <p className="font-sans text-muted -mt-8 mb-12 lg:max-w-xs">
+            Deux stages de développement web, centrés sur le backend et les bases de données.
+          </p>
         </div>
+
+        <Timeline>
+          {experiences.map((exp, i) => (
+            <TimelineItem
+              key={exp.company}
+              index={i}
+              period={exp.period}
+              title={exp.title}
+              org={`${exp.company} — ${exp.location}`}
+            >
+              <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-x-8">
+                {exp.tasks.map((task) => (
+                  <li key={task} className="flex items-start gap-3 font-sans text-[15px] text-muted leading-relaxed">
+                    <span className="text-accent shrink-0" aria-hidden="true">—</span>
+                    {task}
+                  </li>
+                ))}
+              </ul>
+            </TimelineItem>
+          ))}
+        </Timeline>
       </div>
     </section>
   )

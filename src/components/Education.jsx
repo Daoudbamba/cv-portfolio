@@ -1,5 +1,5 @@
 import SectionTitle from './SectionTitle'
-import Reveal from './Reveal'
+import { Timeline, TimelineItem } from './Timeline'
 
 const education = [
   {
@@ -7,8 +7,7 @@ const education = [
     school: 'ESGI Paris',
     period: '09/2026 → 09/2028 (M1 → M2)',
     current: true,
-    description:
-      "Cycle orienté data science, machine learning, big data et deep learning.",
+    description: 'Cycle orienté data science, machine learning, big data et deep learning.',
     tags: ['Data Science', 'Machine Learning', 'Big Data', 'Deep Learning'],
   },
   {
@@ -24,32 +23,33 @@ const education = [
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionTitle number="05">Formation</SectionTitle>
+    <section id="education" className="py-24 px-6 border-t border-white/5" aria-labelledby="education-title">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-x-16">
+        <SectionTitle number="06 — Formation" id="education-title">
+          Formation
+        </SectionTitle>
 
-        <div className="flex flex-col gap-8">
+        <Timeline>
           {education.map((edu, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <div className="border border-white/10 p-8 transition-all duration-300 hover:border-accent/40 hover:-translate-y-0.5 hover:shadow-glow">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-paper">{edu.degree}</h3>
-                    <div className="font-mono text-xs text-accent mt-2">{edu.school}</div>
-                  </div>
-                  <div className="flex items-center gap-3 shrink-0 font-mono text-xs text-dim">
-                    <span>{edu.period}</span>
-                    {edu.current && <span className="text-accent">— en cours</span>}
-                  </div>
-                </div>
-
-                <p className="font-serif text-[15px] text-muted leading-relaxed mb-5">{edu.description}</p>
-
-                <p className="font-mono text-xs text-dim tracking-wide">{edu.tags.join(' · ')}</p>
-              </div>
-            </Reveal>
+            <TimelineItem
+              key={edu.degree}
+              index={i}
+              period={edu.period}
+              current={edu.current}
+              title={edu.degree}
+              org={edu.school}
+            >
+              <p className="font-sans text-[15px] text-muted leading-relaxed mb-4 max-w-2xl">{edu.description}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {edu.tags.map((t) => (
+                  <li key={t} className="border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-muted">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </TimelineItem>
           ))}
-        </div>
+        </Timeline>
       </div>
     </section>
   )
