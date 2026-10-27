@@ -2,14 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: #070A10;
+  color: #EDF1F7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 /* Custom scrollbar */
@@ -17,12 +21,11 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0A0D12;
+  background: #070A10;
 }
 ::-webkit-scrollbar-thumb {
   background: #2DD4A7;
   border-radius: 3px;
-  opacity: 0.5;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #3ee8ba;
@@ -30,13 +33,200 @@ body {
 
 ::selection {
   background: #2DD4A7;
-  color: #0A0D12;
+  color: #070A10;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #2DD4A7;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 bg-accent text-ink font-mono text-sm font-semibold
+      transition-[transform,box-shadow,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-glow;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 border border-white/15 bg-white/[0.02] text-paper font-mono text-sm
+      transition-[transform,border-color,color,background-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent hover:bg-accent/[0.04];
+  }
+  .btn-icon {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .btn-primary:hover .btn-icon,
+  .btn-ghost:hover .btn-icon {
+    transform: translate3d(3px, 0, 0);
+  }
+  .btn-ghost:hover .btn-icon-down {
+    transform: translate3d(0, 3px, 0);
+  }
+  .card {
+    @apply relative border border-white/10 bg-night/70 transition-[border-color,transform,box-shadow] duration-300 ease-out;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+}
+
+/* Pointer spotlight on cards: --mx / --my are set from JS on hover-capable devices */
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 167, 0.09), transparent 60%);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Hero ---------- */
+.hero-in {
+  animation: heroIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.hero-line > span {
+  display: inline-block;
+  animation: lineUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lineUp {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+.data-line {
+  stroke-dasharray: 3 14;
+  animation: dataFlow 6s linear infinite;
+}
+.data-line.slow {
+  animation-duration: 10s;
+}
+@keyframes dataFlow {
+  to { stroke-dashoffset: -170; }
+}
+
+/* ---------- Tech marquee ---------- */
+.marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--duration, 40s) linear infinite;
+  will-change: transform;
+}
+.marquee-track[data-direction='right'] {
+  animation-direction: reverse;
+}
+.marquee-group {
+  display: flex;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+.marquee.is-offscreen .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ---------- Data pipeline ---------- */
+/* Connectors are size containers so particles can travel exactly their length (cqw / cqh). */
+.pipe-link {
+  container-type: size;
+}
+.pipe-particle {
+  opacity: 0;
+  animation: particleY 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.pipe-particle.delay {
+  animation-delay: 1.2s;
+}
+@media (min-width: 1024px) {
+  .pipe-particle {
+    top: 0;
+    animation-name: particleX;
+  }
+}
+@keyframes particleX {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(calc(100cqw - 6px), 0, 0); opacity: 0; }
+}
+@keyframes particleY {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(0, calc(100cqh - 6px), 0); opacity: 0; }
+}
+.pipeline.is-offscreen .pipe-particle,
+.pipeline.is-offscreen .node-pulse {
+  animation-play-state: paused;
+}
+.node-pulse {
+  animation: nodePulse 2.2s ease-out infinite;
+}
+@keyframes nodePulse {
+  0% { box-shadow: 0 0 0 0 rgba(45, 212, 167, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(45, 212, 167, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(45, 212, 167, 0); }
+}
+
+/* ---------- RAG illustration ---------- */
+.rag-scene.is-offscreen * {
+  animation-play-state: paused !important;
+}
+.rag-chunk {
+  animation: chunkIn 8s ease-in-out infinite both;
+}
+/* 8 s loop: chunks slide out of the document, vectors light up, the query retrieves two of them.
+   Nothing ever goes fully invisible so the scene always reads as a whole. */
+@keyframes chunkIn {
+  0%, 6% { opacity: 0.2; transform: translate3d(-24px, 0, 0); }
+  18%, 90% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.2; transform: translate3d(0, 0, 0); }
+}
+.rag-dot {
+  animation: dotIn 8s ease-in-out infinite both;
+}
+@keyframes dotIn {
+  0%, 24% { opacity: 0.3; transform: scale(0.7); }
+  36%, 90% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.3; transform: scale(0.7); }
+}
+.rag-hit {
+  animation: hit 8s ease-in-out infinite both;
+}
+@keyframes hit {
+  0%, 50% { opacity: 0; }
+  60%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.rag-query {
+  animation: query 8s ease-in-out infinite both;
+}
+@keyframes query {
+  0%, 42% { opacity: 0.25; transform: translate3d(0, 6px, 0); }
+  52%, 90% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.25; transform: translate3d(0, 0, 0); }
 }
 
 /* Flash highlight when a project is targeted from a skill tag */
 .project-highlight {
-  position: relative;
-  z-index: 1;
   outline: 2px solid #2DD4A7;
   outline-offset: -2px;
   animation: project-pulse 1.6s ease-out;
@@ -47,11 +237,44 @@ body {
   100% { box-shadow: 0 0 0 0 rgba(45, 212, 167, 0); }
 }
 
+/* ---------- Reduced motion: keep every piece of content, drop the movement ---------- */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .marquee-group[aria-hidden='true'],
+  .marquee-item[data-copy='true'] {
+    display: none;
+  }
+  .pipe-particle,
+  .data-line {
+    display: none;
+  }
+  .rag-chunk,
+  .rag-dot,
+  .rag-hit,
+  .rag-query {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
