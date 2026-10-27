@@ -1,8 +1,11 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
+import TechMarquee from './components/TechMarquee'
+import About from './components/About'
+import DataPipeline from './components/DataPipeline'
 import Projects from './components/Projects'
+import Experience from './components/Experience'
+import Skills from './components/Skills'
 import Education from './components/Education'
 import Contact from './components/Contact'
 
@@ -12,9 +15,12 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Skills />
-        <Experience />
+        <TechMarquee />
+        <About />
+        <DataPipeline />
         <Projects />
+        <Experience />
+        <Skills />
         <Education />
         <Contact />
       </main>
